@@ -26,6 +26,18 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- HCPP probe: enable Hybrid Composition++ (Flutter 3.44+,
+             opt-in on stable 3.50.1). Requires Android 14+ and Impeller
+             on Vulkan; otherwise Flutter falls back to the existing
+             platform view strategy. Verified against
+             docs.flutter.dev/platform-integration/android/platform-views
+             (meta-data name "io.flutter.embedding.android.EnableHcpp").
+             The --enable-hcpp flag cannot be passed to `flutter build`,
+             so the manifest is the only way to enable it in a release
+             build. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableHcpp"
+            android:value="true" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
