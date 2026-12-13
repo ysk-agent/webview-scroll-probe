@@ -44,7 +44,10 @@ class _ProbeScreenState extends State<ProbeScreen> {
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..loadRequest(
-        Uri.parse('https://www.google.com/search?q=release'),
+        // TEMPORARY for the HCPP light-page measurement only (see commit
+        // message). Reverted right after measuring; the heavy-page URL is
+        // https://www.google.com/search?q=release
+        Uri.parse('https://example.com'),
       );
   }
 
