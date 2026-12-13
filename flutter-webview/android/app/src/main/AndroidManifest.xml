@@ -32,7 +32,7 @@
              platform view strategy. Verified against
              docs.flutter.dev/platform-integration/android/platform-views
              (meta-data name "io.flutter.embedding.android.EnableHcpp").
-             The --enable-hcpp flag cannot be passed to `flutter build`,
+             The enable-hcpp CLI flag cannot be passed to flutter build,
              so the manifest is the only way to enable it in a release
              build. -->
         <meta-data
