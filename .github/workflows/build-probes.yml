@@ -1,0 +1,52 @@
+name: build probes
+
+# Minimal WebView scroll probes (Kotlin + WebView, Flutter + WebView).
+# Built on GitHub Actions: the VM cannot run Gradle (JVM loopback is
+# intercepted) and has no Android SDK / JDK installed, so the manual
+# pipeline is not available there. Both APKs are release builds signed
+# with the debug keystore (probe only; signing does not affect the
+# WebView's runtime frame rate).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-kotlin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kotlin-webview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.11.1"
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotlin-webview-apk
+          path: kotlin-webview/app/build/outputs/apk/release/app-release.apk
+
+  build-flutter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: flutter-webview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutter-webview-apk
+          path: flutter-webview/build/app/outputs/flutter-apk/app-release.apk
