@@ -45,9 +45,12 @@ class _ProbeScreenState extends State<ProbeScreen> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..loadRequest(
         // TEMPORARY for the HCPP light-page measurement only (see commit
-        // message). Reverted right after measuring; the heavy-page URL is
+        // message). example.com turned out to have no scrollable content
+        // (0 frames on swipe), so use a long plain-text page instead:
+        // RFC 2616 as .txt, no images, no JS. Reverted right after
+        // measuring; the heavy-page URL is
         // https://www.google.com/search?q=release
-        Uri.parse('https://example.com'),
+        Uri.parse('https://www.rfc-editor.org/rfc/rfc2616.txt'),
       );
   }
 
